@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed dimension is three. It already provides both of the singular value positions used in the estimate.",
+      "clause": "fixed-dimension-and-domain",
+      "conclusion": "The set equality is asserted for each fixed dimension. The parameter classification is uniform in that dimension.",
+      "definitions": "The two finite indices encode square matrices with the same natural dimension and complex entries.",
+      "dependencies": "Finite types and their cardinalities define the matrix dimensions and support the index bounds in the target.",
+      "hypotheses": "A natural number subject to the displayed lower bound represents precisely the integers of at least three allowed by the source.",
+      "nonvacuity": "Dimension three is admissible, and all larger dimensions have square complex matrices of the required size.",
+      "quantifiers": "The theorem ranges over all dimensions of at least three. Each dimension is fixed before defining its parameter set.",
+      "scope_and_credit": "The size bound comes from Question Two dot Four by Sababheh and Bourin on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both interval endpoints are excluded. The matrix hypotheses include singular matrices and impose no requirement of positive definiteness.",
+      "clause": "single-parameter-all-positive-semidefinite-pairs",
+      "conclusion": "A parameter belongs exactly when it is strictly between zero and one and the bound holds for every eligible pair.",
+      "definitions": "The set builder intersects the open real interval with the predicate that the ordered singular value bound holds for all pairs.",
+      "dependencies": "The open interval and the matrix positive semidefinite predicate are the Mathlib representations used here.",
+      "hypotheses": "The implications restrict the two universally quantified square complex matrices to positive semidefinite matrices of the fixed dimension.",
+      "nonvacuity": "One half lies in the parameter interval. At every permitted dimension the zero and identity matrices are allowed inputs.",
+      "quantifiers": "Set membership first fixes a real parameter. The matrix quantifiers range independently over every pair at that same parameter.",
+      "scope_and_credit": "The parameter and matrix quantifiers are inherited from Question Two dot Four through the ordinary Heinz variant sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the midpoint the two terms agree. A zero eigenvalue has zero positive real power, so singular inputs remain in scope.",
+      "clause": "ordinary-heinz-spectral-powers",
+      "conclusion": "The mean used on the left side of the shifted estimate is the ordinary Heinz mean defined in the introduction.",
+      "definitions": "The two matrix products have the first matrix on the left. Complementary real exponents are exchanged between the two summands.",
+      "dependencies": "The continuous functional calculus applies the scalar real powers to the nonnegative spectrum of each matrix.",
+      "hypotheses": "The matrices are positive semidefinite, and both the parameter and its complement are positive by the open interval condition.",
+      "nonvacuity": "The expression is meaningful for all eligible pairs, including when one input or both inputs are zero.",
+      "quantifiers": "For each parameter and matrix pair already fixed by the set predicate, the expression forms one ordinary Heinz mean.",
+      "scope_and_credit": "The factor order comes from the definition after Equation One in the introduction to the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positions remain valid at dimension three. Multiplicities and zero singular values are counted in the descending list.",
+      "clause": "ordered-singular-values-and-shift",
+      "conclusion": "The third largest singular value of the ordinary Heinz mean is at most the second largest singular value of the matrix sum.",
+      "definitions": "The local singular value function takes the square root of a descending eigenvalue of the adjoint times the matrix. Counting begins at zero in Lean.",
+      "dependencies": "The Hermitian Gram matrix, its ordered eigenvalues and the real square root supply the singular value definition.",
+      "hypotheses": "The dimension lower bound supplies both index bounds. The two input matrices satisfy the stated positive semidefinite hypotheses.",
+      "nonvacuity": "The specified positions exist in every allowed dimension, and the comparison applies even to rank deficient matrices.",
+      "quantifiers": "For a fixed eligible parameter the two indicated singular values are compared for every eligible matrix pair.",
+      "scope_and_credit": "The direction and the two indices come from Question Two dot Four on printed page three. The variant sentence changes the mean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each occurrence has a strict cardinality bound. At dimension three the descending list still includes both positions and counts zero eigenvalues.",
+      "clause": "singular-value-definition",
+      "conclusion": "Lean positions two and one represent the manuscript positions three and two in the two occurrences of the local function.",
+      "definitions": "Taking real square roots of the descending eigenvalues of the adjoint times the matrix gives the descending singular values with multiplicity.",
+      "dependencies": "The real square root and the decreasing Hermitian eigenvalue indexing are the Mathlib definitions used in the target.",
+      "hypotheses": "The adjoint times the matrix is positive semidefinite for every square complex matrix, so the square roots use nonnegative eigenvalues.",
+      "nonvacuity": "The function is defined on all matrices used by the inequality. It handles the zero matrix and matrices of any rank.",
+      "quantifiers": "The local function accepts any square complex matrix of the fixed dimension and any valid zero-based position.",
+      "scope_and_credit": "The original singular value notation is introduced at the start of Section Two on the second printed page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are excluded on both sides, and the equality includes dimension three as well as all larger dimensions.",
+      "clause": "full-open-interval-classification",
+      "conclusion": "The equality asserts every parameter in the open interval qualifies. The reverse inclusion is included in the set definition.",
+      "definitions": "The admissible set collects precisely the open-interval parameters having the universal shifted singular value property.",
+      "dependencies": "Lean represents the problem as equality of real sets, with the inequality and its full domain in the defining predicate.",
+      "hypotheses": "The open interval is part of the admissible set definition. The quantified inequality tests the ordinary mean on positive semidefinite inputs.",
+      "nonvacuity": "The proposed admissible set is a concrete nonempty interval. The formal obligation is to justify all its members.",
+      "quantifiers": "The equality holds for every permitted dimension. It classifies all real parameters through membership in the two sets.",
+      "scope_and_credit": "The paper asks which parameters qualify. The complete open interval is the affirmative classification formulated in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb6b89526df90c8a0aba4e145535f5385154da1d84ef911a3859ab2d765e14b1",
+  "repository": "lean4human/L4H-20261211-182803-A174-OrdinaryHeinzShiftedSingularValueClassification",
+  "reviewer_operation": "site-review-jcut-_Ai1_GVdx_404hdSwViYs4sLG7w6NM-KvG7yeI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page three asks which parameters work in Question Two dot Four and explicitly extends that question to the ordinary Heinz mean after Question Two dot Five. The introduction fixes the complex positive semidefinite domain and both ordinary Heinz product factors. Section Two fixes the descending singular value convention. The anchors cover the dimension, the open real interval, the quantifier over matrix pairs for each fixed parameter, the spectral powers with singular inputs allowed, both indices and the direction of the bound, and the complete parameter set asserted by the frozen manuscript. The original authors receive credit for posing the variant. The full open interval is the answer asserted by the frozen target.",
+  "source_digest": "5d3cae7cb242724f58d08741880ebf782f867fb82e868451f6a246d1280c2a4b",
+  "target_id": "proposition"
+}

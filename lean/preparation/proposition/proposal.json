@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed integer $n\\ge 3$, determine the set",
+      "id": "fixed-dimension-and-domain",
+      "lean_fragment": "∀ (n : ℕ) (hn : 3 ≤ n),\n    let singularValue (X : Matrix (Fin n) (Fin n) ℂ) (i : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "J_n=\\bigl\\{t\\in(0,1)\\mid s_3(H_t(A,B))\\le s_2(A+B)\n   \\text{ for every pair of positive semidefinite } A,B\\in M_n(\\mathbb C)\\bigr\\}.",
+      "id": "single-parameter-all-positive-semidefinite-pairs",
+      "lean_fragment": "{t | t ∈ Set.Ioo (0 : ℝ) 1 ∧\n        ∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosSemidef → B.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_t(A,B)=A^t B^{1-t}+A^{1-t}B^t.\n$$\nThe two matrices may be singular. Positive real powers act on the eigenvalues by spectral functional calculus, with $0^r=0$ for $r>0$.",
+      "id": "ordinary-heinz-spectral-powers",
+      "lean_fragment": "let heinz :=\n            CFC.rpow A t * CFC.rpow B (1 - t) +\n              CFC.rpow A (1 - t) * CFC.rpow B t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "J_n=\\bigl\\{t\\in(0,1)\\mid s_3(H_t(A,B))\\le s_2(A+B)\n   \\text{ for every pair of positive semidefinite } A,B\\in M_n(\\mathbb C)\\bigr\\}.",
+      "id": "ordered-singular-values-and-shift",
+      "lean_fragment": "singularValue heinz 2 (by rw [Fintype.card_fin]; omega) ≤\n            singularValue (A + B) 1 (by rw [Fintype.card_fin]; omega)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $s_j(X)$ denotes the $j$th largest singular value of $X$, with multiplicity and with indices starting at one.",
+      "id": "singular-value-definition",
+      "lean_fragment": "let singularValue (X : Matrix (Fin n) (Fin n) ℂ) (i : ℕ)\n        (hi : i < Fintype.card (Fin n)) : ℝ :=\n      Real.sqrt ((Matrix.isHermitian_conjTranspose_mul_self X).eigenvalues₀ ⟨i, hi⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $J_n=(0,1)$ for every such dimension.",
+      "id": "full-open-interval-classification",
+      "lean_fragment": "    admissible = Set.Ioo (0 : ℝ) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b32b5fdc69496c634ffae41d8f6e2dacfa2557ab",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the full parameter classification. In every dimension of at least three, every real parameter strictly between zero and one satisfies the shifted singular value bound for all complex positive semidefinite matrix pairs.",
+      "credit": "Mohammad Sababheh and Jean-Christophe Bourin posed the ordinary Heinz variant on the third printed page of the second arXiv version of Crossed-Heinz Inequalities. The sentence after Question Two dot Five applies to Question Two dot Four. Their introduction defines the ordinary Heinz mean.",
+      "motivation": "A bound on the third singular value by the second singular value of the matrix sum asks for control of an individual ordered singular value. The ordinary Heinz variant asks which parameters give that control uniformly over every positive semidefinite pair in a fixed dimension.",
+      "statement": "For each fixed integer $n\\ge 3$, determine the set\n$$\nJ_n=\\bigl\\{t\\in(0,1)\\mid s_3(H_t(A,B))\\le s_2(A+B)\n   \\text{ for every pair of positive semidefinite } A,B\\in M_n(\\mathbb C)\\bigr\\}.\n$$\nProve that $J_n=(0,1)$ for every such dimension.",
+      "title": "The shifted singular-value bound for the ordinary Heinz mean"
+    },
+    "zh": {
+      "contribution": "冻结命题给出完整参数分类。在每个至少为三的维数中，所有严格介于零与一之间的实参数都应对任意复半正定矩阵对满足所问的错位奇异值上界。",
+      "credit": "Mohammad Sababheh 与 Jean-Christophe Bourin 在《Crossed-Heinz Inequalities》第二版预印本第三页提出普通海因茨变体。第二节第五问后紧接的句子把普通海因茨均值用于第四问。论文引言给出该均值的定义。",
+      "motivation": "用矩阵和的第二大奇异值控制普通海因茨均值的第三大奇异值，考察的是单个有序奇异值。这一问题要求在固定维数下找出对所有半正定矩阵对都适用的参数。",
+      "statement": "对每个固定整数 $n\\ge 3$，确定集合\n$$\nJ_n=\\bigl\\{t\\in(0,1)\\mid\n  \\text{对所有复半正定矩阵 } A,B\\in M_n(\\mathbb C)\n  \\text{ 均有 } s_3(H_t(A,B))\\le s_2(A+B)\\bigr\\}.\n$$\n证明对每个这样的维数，均有 $J_n=(0,1)$。",
+      "title": "普通海因茨均值的错位奇异值上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182803-A174-OrdinaryHeinzShiftedSingularValueClassification",
+  "review_scope": {
+    "boundary_cases": "Dimension three is included and gives a defined third singular value. The parameter excludes zero and one, so both spectral exponents are positive. Singular and zero matrices are included, as are repeated singular values.",
+    "correspondence": {
+      "conclusion": "The formal target identifies the set of all parameters with the full open unit interval. Its substantive inclusion requires the third singular value of the ordinary Heinz mean to be at most the second singular value of the sum for every pair.",
+      "correspondence": "The local set builder retains the open interval and the universal matrix condition. The Lean expression uses positive semidefinite continuous functional calculus and square roots of descending Gram eigenvalues at zero-based positions two and one.",
+      "definitions": "The introduction defines complex matrices, positive semidefiniteness and the ordered product factors of the ordinary Heinz mean. Section Two defines singular values as the descending eigenvalues of the positive square root of the Gram matrix, with multiplicity.",
+      "hypotheses": "Fix a natural dimension of at least three and a real parameter in the open unit interval. For that same parameter consider all pairs of square complex matrices of that dimension with both matrices positive semidefinite.",
+      "reviewer": "site-review-jcut-_Ai1_GVdx_404hdSwViYs4sLG7w6NM-KvG7yeI",
+      "scope": "The selected source is the ordinary Heinz version of Question Two dot Four. The full open interval is the proposed answer to the source question. Question Two dot Five concerns prefix products and defines a separate problem.",
+      "source_statement": "The sentence after Question Two dot Five on printed page three explicitly extends both numbered questions to the ordinary Heinz mean. Its application to Question Two dot Four asks for the admissible parameters of the shifted third-to-second bound."
+    },
+    "dependencies": "The target imports Mathlib for complex matrices, positive semidefiniteness, continuous functional calculus, ordered Hermitian eigenvalues, real square roots and real intervals. The statement requires only these definitions.",
+    "domains": "Natural numbers of at least three index the matrix size, real numbers index the parameter, and both matrices have complex entries and the given square size. Positive semidefiniteness admits zero eigenvalues.",
+    "nonvacuity": "The interval contains one half and dimension three is allowed. Zero and identity matrices give admissible input pairs at every permitted dimension. The asserted inclusion concerns all positive semidefinite pairs, including noncommuting pairs.",
+    "preparer": "site-publication-b32b5fdc69496c634ffae41d8f6e2dacfa2557ab",
+    "reviewer": "site-review-jcut-_Ai1_GVdx_404hdSwViYs4sLG7w6NM-KvG7yeI",
+    "source_sha256": "5d3cae7cb242724f58d08741880ebf782f867fb82e868451f6a246d1280c2a4b",
+    "target_digest": "02785a486d636e8e4215b08f896bb314579c761388d7f8cf05dfca947479147c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Sababheh",
+      "Jean-Christophe Bourin"
+    ],
+    "locator": "Section Two, the sentence immediately after Question Two dot Five on printed page Three, read with Question Two dot Four",
+    "path": "README.md",
+    "prior_credit": "Mohammad Sababheh and Jean-Christophe Bourin posed the ordinary Heinz variant after Question Two dot Five. Their introduction defines the ordinary Heinz mean.",
+    "revision": "b32b5fdc69496c634ffae41d8f6e2dacfa2557ab",
+    "sha256": "5d3cae7cb242724f58d08741880ebf782f867fb82e868451f6a246d1280c2a4b"
+  },
+  "source_digest": "5d3cae7cb242724f58d08741880ebf782f867fb82e868451f6a246d1280c2a4b",
+  "sources": {
+    "README.md": {
+      "sha256": "5d3cae7cb242724f58d08741880ebf782f867fb82e868451f6a246d1280c2a4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 3 ≤ n),\n    let singularValue (X : Matrix (Fin n) (Fin n) ℂ) (i : ℕ)\n        (hi : i < Fintype.card (Fin n)) : ℝ :=\n      Real.sqrt ((Matrix.isHermitian_conjTranspose_mul_self X).eigenvalues₀ ⟨i, hi⟩)\n    let admissible : Set ℝ :=\n      {t | t ∈ Set.Ioo (0 : ℝ) 1 ∧\n        ∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosSemidef → B.PosSemidef →\n          let heinz :=\n            CFC.rpow A t * CFC.rpow B (1 - t) +\n              CFC.rpow A (1 - t) * CFC.rpow B t\n          singularValue heinz 2 (by rw [Fintype.card_fin]; omega) ≤\n            singularValue (A + B) 1 (by rw [Fintype.card_fin]; omega)}\n    admissible = Set.Ioo (0 : ℝ) 1\n",
+    "state": "preparing",
+    "target_digest": "02785a486d636e8e4215b08f896bb314579c761388d7f8cf05dfca947479147c"
+  },
+  "target_id": "proposition"
+}
