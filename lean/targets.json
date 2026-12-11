@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182803-A174-OrdinaryHeinzShiftedSingularValueClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed integer $n\\ge 3$, determine the set\n$$\nJ_n=\\bigl\\{t\\in(0,1)\\mid s_3(H_t(A,B))\\le s_2(A+B)\n   \\text{ for every pair of positive semidefinite } A,B\\in M_n(\\mathbb C)\\bigr\\}.\n$$\nProve that $J_n=(0,1)$ for every such dimension.",
+          "title": "The shifted singular-value bound for the ordinary Heinz mean",
+          "value": "This determines which parameters bound the third singular value of the ordinary Heinz mean by the second singular value of the matrix sum for every positive semidefinite pair in each fixed dimension. The full open unit interval qualifies."
+        },
+        "zh": {
+          "statement": "对每个固定整数 $n\\ge 3$，确定集合\n$$\nJ_n=\\bigl\\{t\\in(0,1)\\mid\n  \\text{对所有复半正定矩阵 } A,B\\in M_n(\\mathbb C)\n  \\text{ 均有 } s_3(H_t(A,B))\\le s_2(A+B)\\bigr\\}.\n$$\n证明对每个这样的维数，均有 $J_n=(0,1)$。",
+          "title": "普通海因茨均值的错位奇异值上界",
+          "value": "这一分类确定在每个固定维数中，使普通海因茨均值的第三奇异值始终不超过矩阵和的第二奇异值的全部参数。整个开单位区间都符合条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Sababheh",
+          "Jean-Christophe Bourin"
+        ],
+        "locator": "Section Two, the sentence immediately after Question Two dot Five on printed page Three, read with Question Two dot Four",
+        "path": "README.md",
+        "prior_credit": "Mohammad Sababheh and Jean-Christophe Bourin posed the ordinary Heinz variant after Question Two dot Five. Their introduction defines the ordinary Heinz mean.",
+        "revision": "b32b5fdc69496c634ffae41d8f6e2dacfa2557ab",
+        "sha256": "5d3cae7cb242724f58d08741880ebf782f867fb82e868451f6a246d1280c2a4b"
+      },
+      "state": "preparing",
+      "target_digest": "02785a486d636e8e4215b08f896bb314579c761388d7f8cf05dfca947479147c"
+    }
+  }
 }
